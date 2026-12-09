@@ -544,7 +544,7 @@ img[data-ph].fo{animation:phin .45s ease}
     var pbn = e.target.closest('.pbtn');
     if (pbn) {
       if (curBtn === pbn) { stopAudio(); return; }
-      au.pause(); stopUI();
+      au.pause(); stopUI();curBtn = pbn;
       var u = pbn.dataset.play; au.src = u; curUrl = u;
       var pr = au.play();
       var mark = function () {
@@ -552,7 +552,7 @@ img[data-ph].fo{animation:phin .45s ease}
         curBtn = pbn; pbn.innerHTML = PAUSE; pbn.classList.add('on'); pbn.setAttribute('aria-label', '暫停 ' + pbn.dataset.l.replace(/^試聽 /, ''));
         var t = pbn.closest('.tile'); if (t) t.classList.add('air');
       };
-      if (pr && pr.then) pr.then(mark).catch(function () { au.onerror(); }); else mark();
+      if (pr && pr.then) pr.then(mark).catch(function () { if (curUrl === u) au.onerror(); }); else mark();
       return;
     }
     var b = e.target.closest('.seg button'); if (!b) return;
