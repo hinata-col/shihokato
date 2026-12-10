@@ -307,7 +307,7 @@ img[data-ph].fo{animation:phin .45s ease}
   var ORDER = ['影視', '舞台', '音樂', '書籍', 'CM', '公共廣告'];
   var YEAR_TABS = ['影視', 'CM'];
   var LANG = 'zh';
-  function roleText(r) { return r ? (LANG === 'ja' ? r + '役' : '飾 ' + r) : ''; }
+  function roleHTML(r) { return r ? '<data class="zh">飾 ' + esc(r) + '</data><data class="ja">' + esc(r) + '役</data>' : ''; }
   var $ = function (id) { return document.getElementById(id); };
   var listEl = $('catList'), navEl = $('catNav');
   var navBtns = [], secEls = [];
@@ -415,7 +415,7 @@ img[data-ph].fo{animation:phin .45s ease}
       var rep = w.yr && w.yr === prev; prev = w.yr || prev;
       var meta = [];
       if (w.org) meta.push(esc(w.org));
-      if (w.role) meta.push(esc(roleText(w.role)));
+      if (w.role) meta.push(roleHTML(w.role));
       if (w.note) meta.push(esc(w.note));
       var tags = tagsHTML(w.tag);
       return '<li class="work"><span class="yr' + (rep ? ' rep' : '') + '">' + esc(w.yr) + '</span>' +
@@ -432,7 +432,7 @@ img[data-ph].fo{animation:phin .45s ease}
     var tags = tagsHTML(tag) + (w.yr ? '<span class="tag plain">' + esc(w.yr) + '</span>' : '');
     var info = [];
     if (w.org) info.push(esc(w.org));
-    if (w.role) info.push(esc(roleText(w.role)));
+    if (w.role) info.push(roleHTML(w.role));
     if (w.note) info.push(esc(w.note));
     var cov = w.cov ? '<img class="cov" src="' + esc(w.cov) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
     var alb = w.alb ? '<div class="alb">' + esc(w.alb) + '</div>' : '';

@@ -22,6 +22,7 @@
     '相關資源': '関連リンク',
     '關於本站': 'サイト紹介',
     '入坑懶人包': '入門まとめ',
+    '加藤史帆新手包的架站緣起，以及入坑初期幫助很大的前輩懶人包。': 'このサイトを作ったきっかけと、ファンになりたての頃に助けになった先輩ファンの方々の入門まとめを紹介します。',
 
     /* 首頁 */
     '下一個行程': '次の予定',
@@ -317,6 +318,7 @@
     [/^加藤史帆新手包 (.+)$/, function (m) { return tr('加藤史帆新手包') + ' ' + tr(m[1]); }],
     [/^｜(.+)$/, function (m) { return '｜' + tr(m[1]); }],
     [/^(\d{4})（(.)）$/, function (m) { return m[1] + '（' + ({ '一': '月', '二': '火', '三': '水', '四': '木', '五': '金', '六': '土', '日': '日' }[m[2]] || m[2]) + '）'; }],
+    [/^(\d+)月(\d+)日（(.)）$/, function (m) { return m[1] + '月' + m[2] + '日（' + ({ '一': '月', '二': '火', '三': '水', '四': '木', '五': '金', '六': '土', '日': '日' }[m[3]] || m[3]) + '）'; }],
     [/^(\d+) 天後$/, function (m) { return m[1] + '日後'; }],
     [/^「(.+)」頁還在準備中$/, function (m) { return '「' + tr(m[1]) + '」ページは準備中です'; }],
     [/^暫時讀不到.+，請稍後再試。$/, function () { return '読み込めませんでした。しばらくしてからもう一度お試しください。'; }],
@@ -445,6 +447,7 @@
     'html[lang="ja"] .snav li>*{font-family:"Zen Maru Gothic","HandnoteNav","Noto Sans JP",sans-serif!important}' +
     '.lang-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 11px;border:1.5px solid var(--ink-soft,#43609a);border-radius:999px;' +
     'background:rgba(255,255,255,.6);color:var(--ink,#1c3566);font:600 14px/1 system-ui,"Noto Sans JP","Noto Sans TC",sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap;flex:none;margin-left:auto}' +
+    'data.zh,data.ja{display:inline}html[lang="ja"] data.zh{display:none!important}html:not([lang="ja"]) data.ja{display:none!important}' +
     '.lang-btn:hover{background:#fff}.lang-btn:focus-visible{outline:2px solid var(--denim,#2b5090);outline-offset:2px}' +
     '.lang-btn svg{width:20px;height:20px;flex:none}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
